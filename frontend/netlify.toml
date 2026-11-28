@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "rm -rf src/app/api && NETLIFY_STATIC=true npm run build"
+  publish = "out"
+  [build.environment]
+    NETLIFY_NEXT_PLUGIN_SKIP = "true"
+    NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
